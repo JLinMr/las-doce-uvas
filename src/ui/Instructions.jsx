@@ -43,7 +43,7 @@ export function Instructions({ open, onClose }) {
         从这一刻开始，等第一声准备铃。
       </Milestone>
       <Milestone offset={quarterOffsets[0]} title="四声准备铃">
-        每 {quarterSeconds} 秒一声，<time>{clockAt(quarterOffsets.at(-1))}</time> 响第四声。
+        每 {quarterSeconds} 秒一声，<time>{clockAt(quarterOffsets[quarterOffsets.length - 1])}</time> 响第四声。
       </Milestone>
       <Milestone offset={-countdownTime} title={`倒数 ${countdownTime / 1000} 秒`}>
         默念你的新年愿望。

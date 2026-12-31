@@ -42,23 +42,44 @@
 
 :root {
   color-scheme: dark;
-  --pad-top: max(22px, env(safe-area-inset-top));
-  --pad-bottom: max(24px, env(safe-area-inset-bottom));
+  --svh: 1vh;
+  --dvh: 1vh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --pad-top: max(22px, var(--safe-top));
+  --pad-bottom: max(24px, var(--safe-bottom));
   --tween: cubic-bezier(.23,.7,.33,1);
-  --dial: min(84vw, clamp(374px, 60svh, 710px));
-  --title: clamp(38px, 5.75svh, 70px);
+  --dial: min(84vw, clamp(374px, calc(60 * var(--svh)), 710px));
+  --title: clamp(38px, calc(5.75 * var(--svh)), 70px);
 }
 
+/* 自定义属性会接受未知单位，在支持检测通过后再切换。 */
+@supports (height: 1svh) {
+  :root { --svh: 1svh; }
+}
+@supports (height: 1dvh) {
+  :root { --dvh: 1dvh; }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   position: relative;
-  min-height: 100dvh;
+  min-height: calc(100 * var(--dvh));
   isolation: isolate;
   background: #08102b;
   color: var(--color-cream);
   -webkit-tap-highlight-color: transparent;
 }
+button, input {
+  -webkit-appearance: none;
+  appearance: none;
+}
 button { cursor: pointer; touch-action: manipulation; }
-button:disabled { cursor: default; }
+button:disabled { cursor: default; -webkit-text-fill-color: currentColor; opacity: 1; }
 button:focus-visible, input:focus-visible {
   outline: 2px solid #fff1a7;
   outline-offset: 4px;

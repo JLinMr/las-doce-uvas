@@ -91,7 +91,7 @@ export default function App() {
           aria-haspopup="dialog" onClick={() => setModal("help")}><Icon name="help" /></button>
       </div>
     </header>
-    <main className="relative z-10 flex min-h-svh flex-col items-center justify-center text-center"
+    <main className="relative z-10 flex flex-col items-center justify-center text-center"
       id="ritual" data-mode={mode} data-phase={phase}>
       <Title done={finished} />
       <Dial scene={scene} clockTime={clockTime} wishes={wishes} preview={sound.preview} />
@@ -112,7 +112,7 @@ export default function App() {
       onEdit={editWish} onClose={closeModal} />
     <a id="source-link" href="https://github.com/JLinmr/las-doce-uvas" target="_blank" rel="noreferrer"
       aria-label="在 GitHub 查看开源项目">GitHub 开源项目</a>
-    {message && <div id="toast" key={message} className="pointer-events-none fixed left-1/2 z-40 -translate-x-1/2 rounded-full px-5 py-3 text-center text-sm"
+    {message && <div id="toast" key={message} className="pointer-events-none fixed left-1/2 z-40 rounded-full px-5 py-3 text-center text-sm"
       role="status">{message}</div>}
   </div>
 }

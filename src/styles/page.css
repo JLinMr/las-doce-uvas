@@ -7,12 +7,14 @@
 }
 .skyline {
   /* 原图 1600 × 420。左右各保留 360px 原比例，只让中间的街区随屏宽伸缩。 */
-  --city-height: clamp(34svh, 26.25vw, 47svh);
+  --city-height: clamp(calc(34 * var(--svh)), 26.25vw, calc(47 * var(--svh)));
   height: var(--city-height);
   border-style: solid;
   border-image: url("/madrid.svg") 0 22.5% fill / 0 calc(var(--city-height) * 360 / 420) stretch;
   /* 窄屏只裁掉地标外侧的街道，钟楼中心在原图横坐标 222px。 */
-  inset-inline: min(0px, calc(14vw - var(--city-height) * 222 / 420));
+  --edge: min(0px, calc(14vw - var(--city-height) * 222 / 420));
+  left: var(--edge);
+  right: var(--edge);
 }
 .skyline::after {
   content: "";
@@ -22,7 +24,10 @@
     radial-gradient(ellipse 27% 62% at 50% 93%, #060b21ef 10%, transparent),
     linear-gradient(to top, #060b21e6, transparent 18%);
 }
-.topbar { padding: var(--pad-top) clamp(24px,3.35vw,72px) 0; }
+.topbar {
+  --gutter: clamp(24px,3.35vw,72px);
+  padding: var(--pad-top) max(var(--gutter), var(--safe-side)) 0;
+}
 .wordmark {
   gap: .56rem;
   color: #f9daa1;
@@ -36,6 +41,7 @@
   border: 1px solid #f0dfbe54;
   border-radius: 999px;
   background: #0e193cad;
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transition: background .2s, border-color .2s;
 }
@@ -54,8 +60,8 @@
 #local-clock { font: 500 15px/1.25 "Segoe UI",Arial,sans-serif; letter-spacing: .05em; color: #ffe0a1; }
 #source-link {
   position: fixed;
-  right: clamp(24px,3.35vw,72px);
-  bottom: max(12px,env(safe-area-inset-bottom));
+  right: max(clamp(24px,3.35vw,72px), var(--safe-side));
+  bottom: max(12px,var(--safe-bottom));
   z-index: 20;
   color: #d6c99f;
   font-size: 12px;
@@ -67,10 +73,12 @@
 #source-link:hover { color: #fff0bb; opacity: 1; }
 
 #ritual {
-  padding: max(var(--pad-top),5svh) 0 max(var(--pad-bottom),4svh);
+  min-height: calc(100 * var(--svh));
+  padding: max(var(--pad-top),calc(5 * var(--svh))) 0 max(var(--pad-bottom),calc(4 * var(--svh)));
+  overflow: hidden;
   overflow: clip;
 }
-.title-block { margin-bottom: clamp(5px,1.3svh,18px); }
+.title-block { margin-bottom: clamp(5px,calc(1.3 * var(--svh)),18px); }
 h1 {
   display: inline-block;
   font: 700 var(--title)/1.32 var(--font-serif);
@@ -78,10 +86,16 @@ h1 {
   text-indent: .105em;
 }
 #title {
-  background: linear-gradient(#fff8df 12%,#ffebbf 50%,#efbf70);
-  background-clip: text;
-  color: transparent;
+  color: #ffebbf;
   filter: drop-shadow(0 2px 12px #ffce6927);
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  #title {
+    background: linear-gradient(#fff8df 12%,#ffebbf 50%,#efbf70);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 .gleam {
   position: absolute;
@@ -98,7 +112,7 @@ h1 {
 #spanish {
   gap: 1em;
   margin-top: .56em;
-  font: 500 clamp(11px,1.48svh,17px)/1.45 Georgia, "Times New Roman",serif;
+  font: 500 clamp(11px,calc(1.48 * var(--svh)),17px)/1.45 Georgia, "Times New Roman",serif;
   letter-spacing: .24em;
   color: #efce90;
 }

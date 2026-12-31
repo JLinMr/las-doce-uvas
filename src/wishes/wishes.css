@@ -14,7 +14,7 @@
 .wish-list input::placeholder { color: #b3bbd9; }
 
 /* 以真葡萄的轮廓为蒙版，沿弧线将一整片果皮卷至右下方。 */
-#grapes:has(.open-grape) + .dial-center { opacity: 0; }
+#grapes[data-open-grape] + .dial-center { opacity: 0; }
 .open-grape {
   z-index: 2;
   width: 100%;
@@ -25,13 +25,20 @@
 .wish-fruit {
   position: absolute;
   inset: 22%;
-  filter: drop-shadow(0 1.6cqw 1.8cqw #02061d88);
+  will-change: transform;
+  filter: drop-shadow(0 calc(1.6 * var(--dial-unit)) calc(1.8 * var(--dial-unit)) #02061d88);
 }
 .flesh, .skin, .wish-copy { position: absolute; inset: 0; }
 .flesh { background: url("/art/grape-flesh.svg") center / contain no-repeat; }
 .skin {
+  display: none;
   inset: -18% -15% -12%;
+  -webkit-mask: var(--photo) center / 100% 100% no-repeat;
   mask: var(--photo) center / 100% 100% no-repeat;
+}
+/* 无法裁切或遮罩时只显示果肉和文字，防止整张照片盖住愿望。 */
+@supports (clip-path: ellipse(50% 50%)) and ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .skin { display: block; }
 }
 .peel-photo {
   position: absolute;
@@ -49,19 +56,19 @@
   background: radial-gradient(ellipse closest-side,
     transparent 89%, #64731c36 91%, #5665169c 93%, #bacd48 94%,
     #ecf677 97%, #fcffc8 99.4%, #bdd553 100%);
-  box-shadow: 0 -.45cqw 1.2cqw #71801c42;
+  box-shadow: 0 calc(-.45 * var(--dial-unit)) calc(1.2 * var(--dial-unit)) #71801c42;
 }
 .wish-copy { display: grid; place-items: center; }
-.wish-month { position: absolute; top: 22%; color: #4a5d17; font-size: 3.15cqw; letter-spacing: .08em; }
-.wish-copy > .icon { position: absolute; top: 34%; width: 2.7cqw; height: 2.7cqw; color: #859132; }
+.wish-month { position: absolute; top: 22%; color: #4a5d17; font-size: calc(3.15 * var(--dial-unit)); letter-spacing: .08em; }
+.wish-copy > .icon { position: absolute; top: 34%; width: calc(2.7 * var(--dial-unit)); height: calc(2.7 * var(--dial-unit)); color: #859132; }
 .wish-copy .wish-text {
   grid-area: 1 / 1;
-  max-width: 43cqw;
-  font-size: 4.35cqw;
+  max-width: calc(43 * var(--dial-unit));
+  font-size: calc(4.35 * var(--dial-unit));
   font-weight: 600;
   letter-spacing: .04em;
   line-height: 1.46;
   max-height: calc(3 * 1.46em);
   /* 三行文字的顶端也要留在星标下方。 */
-  translate: 0 max(1.6cqw, 50% - 5.5cqw);
+  transform: translateY(max(1.6 * var(--dial-unit), 50% - 5.5 * var(--dial-unit)));
 }

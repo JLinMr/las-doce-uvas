@@ -1,7 +1,8 @@
 .dial {
+  /* 表盘是固定边长的正方形，子元素共用边长的 1%，无需容器查询单位。 */
+  --dial-unit: calc(var(--dial) / 100);
   width: var(--dial);
   height: var(--dial);
-  container-type: inline-size;
   margin: 0 auto;
   user-select: none;
   -webkit-user-select: none;
@@ -18,17 +19,17 @@
 .leaves img:nth-child(4) { bottom: 8.5%; right: 17.5%; transform: rotate(113deg); width: 15%; }
 .leaves img:nth-child(5) { bottom: 5%; right: 22%; transform: rotate(160deg); width: 12%; }
 .leaves img:nth-child(6) { bottom: 11%; left: 15%; transform: rotate(-113deg); width: 13%; }
-.beat-track { color: #fff2a7; filter: drop-shadow(0 0 6px #ffd07c); }
+.beat-track { transform: rotate(-90deg); color: #fff2a7; filter: drop-shadow(0 0 6px #ffd07c); }
 
 /* 数字固定在正中一行，铃铛、提示和两行愿望都不会把它挤偏。 */
 .dial-center {
-  --row: 10.5cqw;
+  --row: calc(10.5 * var(--dial-unit));
   grid-template: repeat(5, var(--row)) / 100%;
 }
 .bell {
   grid-area: 1 / 1;
-  width: 9.5cqw;
-  filter: drop-shadow(0 .32cqw 1.6cqw #ffc66954);
+  width: calc(9.5 * var(--dial-unit));
+  filter: drop-shadow(0 calc(.32 * var(--dial-unit)) calc(1.6 * var(--dial-unit)) #ffc66954);
   transform-origin: 50% 10%;
 }
 .ringing { animation: ring .95s ease-out; }
@@ -42,22 +43,23 @@
 }
 #cue {
   grid-area: 2 / 1;
-  font-size: 3.28cqw;
+  font-size: calc(3.28 * var(--dial-unit));
   line-height: 1.65;
   letter-spacing: .1em;
   color: #ffe6b8;
 }
-#cue:has(#days:not(:empty)) { font-size: 3.06cqw; letter-spacing: .04em; }
+#cue[data-days] { font-size: calc(3.06 * var(--dial-unit)); letter-spacing: .04em; }
 #days:not(:empty) { color: #ffda8e; }
 .countdown { grid-area: 3 / 1; }
-.countdown div { position: relative; width: 14.55cqw; }
+.countdown div { position: relative; width: calc(14.55 * var(--dial-unit)); }
 .countdown b {
   display: flex;
   justify-content: center;
+  overflow: hidden;
   overflow: clip;
-  font: 500 10.35cqw/1.1 Clock,Georgia,serif;
+  font: 500 calc(10.35 * var(--dial-unit))/1.1 Clock,Georgia,serif;
   color: #fff2ce;
-  text-shadow: 0 .2cqw 2cqw #ffd5872b;
+  text-shadow: 0 calc(.2 * var(--dial-unit)) calc(2 * var(--dial-unit)) #ffd5872b;
 }
 .countdown em {
   position: relative;
@@ -65,25 +67,26 @@
   font-style: normal;
 }
 .countdown i {
-  width: 1.05cqw;
-  height: 1.05cqw;
-  margin: 0 1cqw;
+  width: calc(1.05 * var(--dial-unit));
+  height: calc(1.05 * var(--dial-unit));
+  margin: 0 var(--dial-unit);
   border-radius: 50%;
-  box-shadow: 0 -1.625cqw #fcda99, 0 1.625cqw #fcda99;
+  box-shadow: 0 calc(-1.625 * var(--dial-unit)) #fcda99, 0 calc(1.625 * var(--dial-unit)) #fcda99;
 }
 .countdown span {
   position: absolute;
-  inset-inline: 0;
+  left: 0;
+  right: 0;
   top: calc(50% + var(--row));
-  translate: 0 -50%;
-  font-size: 2.76cqw;
+  transform: translateY(-50%);
+  font-size: calc(2.76 * var(--dial-unit));
   letter-spacing: .12em;
   text-indent: .12em;
   color: #ebd9b7;
 }
-.flourish { grid-area: 5 / 1; gap: 1.8cqw; height: 2.4cqw; color: #f1cc86; }
-.flourish svg { width: 2.4cqw; }
-.flourish::before,.flourish::after { width: 8cqw; }
+.flourish { grid-area: 5 / 1; gap: calc(1.8 * var(--dial-unit)); height: calc(2.4 * var(--dial-unit)); color: #f1cc86; }
+.flourish svg { width: calc(2.4 * var(--dial-unit)); }
+.flourish::before,.flourish::after { width: calc(8 * var(--dial-unit)); }
 .round-display {
   grid-area: 3 / 1 / span 2;
   width: 100%;
@@ -92,7 +95,7 @@
   place-items: center;
 }
 .clock-out, #round-number, #ring-clock { grid-area: 1 / 1; }
-#round-number b { display: block; font: 500 9.5cqw/1.06 Clock,serif; color: #ffe7a3; }
+#round-number b { display: block; font: 500 calc(9.5 * var(--dial-unit))/1.06 Clock,serif; color: #ffe7a3; }
 #ring-clock .countdown span { display: none; }
 @keyframes wish-in {
   from { opacity: 0; transform: translateY(.45em); }
@@ -100,10 +103,11 @@
 }
 .wish-text {
   display: block;
-  max-width: 46.8cqw;
-  font-size: 3.75cqw;
+  max-width: calc(46.8 * var(--dial-unit));
+  font-size: calc(3.75 * var(--dial-unit));
   line-height: 1.32;
   letter-spacing: .09em;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   max-height: calc(2 * 1.32em);
   overflow-y: auto;
@@ -116,16 +120,16 @@
 .wish-text::-webkit-scrollbar { display: none; }
 .round-display #wish { grid-area: 2 / 1; }
 [data-phase="countdown"] #round-number b {
-  font-size: 12cqw;
+  font-size: calc(12 * var(--dial-unit));
   animation: count-in .44s var(--tween);
 }
 .clock-out { animation: clock-out .3s ease-in both; }
 .switching #round-number, .switching #wish { animation: reveal-count .52s var(--tween) both; }
 @keyframes clock-out {
-  to { opacity: 0; transform: scale(.65) translateY(-1.8cqw); }
+  to { opacity: 0; transform: scale(.65) translateY(calc(-1.8 * var(--dial-unit))); }
 }
 @keyframes reveal-count {
-  0%, 35% { opacity: 0; transform: translateY(2cqw); }
+  0%, 35% { opacity: 0; transform: translateY(calc(2 * var(--dial-unit))); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes count-in {
@@ -133,4 +137,4 @@
   to { opacity: 1; transform: scale(1); }
 }
 [data-mode="done"] .bell { display: none; }
-[data-mode="done"] #cue { font: italic 600 5.1cqw/1.35 Noche,serif; }
+[data-mode="done"] #cue { font: italic 600 calc(5.1 * var(--dial-unit))/1.35 Noche,serif; }

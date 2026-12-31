@@ -4,15 +4,22 @@ import { OpenGrape } from "../wishes/Wish.jsx"
 import { months, wishFor } from "../wishes/wishes.js"
 
 const rotations = [-11, 14, -7, 8, -16, 6, -5, 18, 11, -12, -19, 10]
-const grapes = [1, 5, 4, 3, 1, 2, 6, 4, 5, 3, 2, 6].map((fruit, i) => ({
-  fruit,
-  style: {
-    left: 50 + Math.sin(i * Math.PI / 6) * 42.2 + "%",
-    top: 50 - Math.cos(i * Math.PI / 6) * 42.2 + "%",
-    "--angle": rotations[i] + "deg",
-    "--order": i,
-  },
-}))
+const grapes = [1, 5, 4, 3, 1, 2, 6, 4, 5, 3, 2, 6].map((fruit, i) => {
+  // 位置与向内弹起的位移共用径向向量，不依赖 CSS 三角函数。
+  const x = Math.sin(i * Math.PI / 6)
+  const y = -Math.cos(i * Math.PI / 6)
+  return {
+    fruit,
+    style: {
+      left: 50 + x * 42.2 + "%",
+      top: 50 + y * 42.2 + "%",
+      "--lift-x": -10 * x + "%",
+      "--lift-y": -10 * y + "%",
+      "--angle": rotations[i] + "deg",
+      "--order": i,
+    },
+  }
+})
 
 function release(grip) {
   if (!grip.current) return
@@ -26,7 +33,8 @@ function release(grip) {
 
 // 只有当前这一颗会挂载。果肉的亮边与裁切共用同一段弧线，照片的透明通道限定果实外轮廓。
 function Bite({ src }) {
-  return <svg className="bite" viewBox="0 0 100 100" aria-hidden="true" style={{ maskImage: `url("${src}")` }}>
+  const mask = `url("${src}")`
+  return <svg className="bite" viewBox="0 0 100 100" aria-hidden="true" style={{ maskImage: mask, WebkitMaskImage: mask }}>
     <defs>
       <path id="bite-edge" d="M-80-80H42V7C32 19 37 33 50 33C43 46 55 58 68 52C70 67 90 67 98 55H180V180H-80Z" />
       <clipPath id="bite-rest"><use className="cut" href="#bite-edge" /></clipPath>
@@ -119,7 +127,7 @@ export default function Grapes({ phase, count, beginning, wishes }) {
     dragged.current = true
     const factor = 1 / Math.hypot(1, distance / held.size)
     held.button.dataset.hold = "drag"
-    held.button.style.setProperty("--pull", `${dx * factor}px ${dy * factor}px`)
+    held.button.style.setProperty("--pull", `${dx * factor}px, ${dy * factor}px`)
     held.button.style.setProperty("--tilt", `${dx * factor / held.size * 20}deg`)
   }
 
@@ -143,6 +151,7 @@ export default function Grapes({ phase, count, beginning, wishes }) {
   }
 
   return <div id="grapes" ref={ref} className="absolute inset-0" role={idle ? "group" : "img"}
+    data-open-grape={idle && opened ? "" : undefined}
     aria-label={idle ? "十二个月的愿望，用方向键切换月份" : `已吃 ${count} 颗葡萄，共 ${grapes.length} 颗`}>
     {grapes.map(({ fruit, style }, i) => {
       const current = i + 1 === count && phase === "ring"

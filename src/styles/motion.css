@@ -18,12 +18,16 @@
     pointer-events: none;
     animation: intro-orbit calc(13 * var(--step)) var(--start) linear both;
   }
-  [data-intro] #grapes::before {
-    background: conic-gradient(transparent 300deg, #ffdf89 358deg, #fff9d6);
-    mask: radial-gradient(closest-side, transparent 83.6%, black 84.2% 84.6%, transparent 85.2%);
+  @supports (mask-image: linear-gradient(black, black)) or (-webkit-mask-image: linear-gradient(black, black)) {
+    [data-intro] #grapes::before {
+      background: conic-gradient(transparent 300deg, #ffdf89 358deg, #fff9d6);
+      --orbit: radial-gradient(closest-side, transparent 83.6%, black 84.2% 84.6%, transparent 85.2%);
+      -webkit-mask-image: var(--orbit);
+      mask-image: var(--orbit);
+    }
   }
   [data-intro] #grapes::after {
-    background: radial-gradient(circle 4.5cqw at 50% 7.8%, #fff 7%, #fff3b6 16%, #ffcd676e 40%, transparent);
+    background: radial-gradient(circle calc(4.5 * var(--dial-unit)) at 50% 7.8%, #fff 7%, #fff3b6 16%, #ffcd676e 40%, transparent);
   }
   [data-intro] .grape {
     animation: intro-grape .42s var(--tween) backwards;
@@ -42,8 +46,8 @@
     to { opacity: 1; }
   }
   @keyframes intro-rise {
-    from { opacity: .12; translate: 0 10px; }
-    to { opacity: 1; translate: 0; }
+    from { opacity: .12; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes intro-dial {
     from { opacity: .28; transform: scale(.79) rotate(-12deg); }
@@ -67,6 +71,7 @@
     animation: roll-digit .27s cubic-bezier(.18,.71,.25,1);
   }
   .countdown em[data-previous]::before {
+    content: attr(data-previous);
     content: attr(data-previous) / "";
     position: absolute;
     inset: -100% 0 100%;
@@ -86,7 +91,7 @@
     inset: 15%;
     border: 1px solid #ffe2a1;
     border-radius: 50%;
-    box-shadow: 0 0 2cqw #ffdc8f66, inset 0 0 2cqw #ffdc8f44;
+    box-shadow: 0 0 calc(2 * var(--dial-unit)) #ffdc8f66, inset 0 0 calc(2 * var(--dial-unit)) #ffdc8f44;
     animation: midnight-wave .9s ease-out both;
   }
   @keyframes unfold-clock {
@@ -100,17 +105,17 @@
     to { opacity: 0; transform: scale(1.18); }
   }
   @keyframes slide-in {
-    from { opacity: .18; translate: 0 var(--rise, .32em); }
-    to { opacity: 1; translate: 0; }
+    from { opacity: .18; transform: translateY(var(--rise, .32em)); }
+    to { opacity: 1; transform: none; }
   }
 
   /* 结束时金色勾沿顺时针依次点亮，退出时只恢复已经吃掉的葡萄。 */
   [data-phase="done"] .grape .icon {
     animation: luck-wave .56s ease-in-out calc(var(--order) * 55ms);
   }
-  .grape.eaten:not(.current) img { scale: .42; }
+  .grape.eaten:not(.current) img { transform: rotate(var(--angle)) scale(.42); }
   .grape:not(.eaten) img {
-    transition: opacity .29s ease-out, scale .45s cubic-bezier(.3,1.42,.48,1);
+    transition: opacity .29s ease-out, transform .45s cubic-bezier(.3,1.42,.48,1);
     transition-delay: calc(var(--order) * 28ms);
   }
   .grape:not(.eaten)::before { transition: opacity .26s; }
@@ -120,7 +125,7 @@
   [data-phase="done"] .gleam svg { animation: twinkle .84s .12s both; }
   [data-phase="done"] #wish { animation: wish-in .55s .12s var(--tween) both; }
   @keyframes luck-wave {
-    45% { scale: 1.27; color: #fff6ce; filter: drop-shadow(0 0 1.3cqw #ffca61); }
+    45% { transform: scale(1.27); color: #fff6ce; filter: drop-shadow(0 0 calc(1.3 * var(--dial-unit)) #ffca61); }
   }
   @keyframes greet {
     from { opacity: .14; transform: translateY(.22em) scale(.85); }
@@ -128,17 +133,17 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes twinkle {
-    from { opacity: 0; scale: .3; rotate: -30deg; }
-    55% { opacity: 1; scale: 1.35; rotate: 12deg; }
-    to { scale: 1; rotate: 0deg; }
+    from { opacity: 0; transform: rotate(-30deg) scale(.3); }
+    55% { opacity: 1; transform: rotate(12deg) scale(1.35); }
+    to { transform: none; }
   }
 
   .actions .action, .actions .action span, #hint { animation: slide-in .34s var(--tween); }
   .actions .action, #hint { --rise: 0px; }
   .actions .action span { --rise: .32em; }
   .action .icon, #volume .icon { animation: icon-in .3s var(--tween); }
-  .top-control { transition: background .2s, border-color .2s, scale .18s; }
-  .top-control:enabled:active { scale: .95; }
+  .top-control { transition: background .2s, border-color .2s, transform .18s; }
+  .top-control:enabled:active { transform: scale(.95); }
   #zone-options button, .wish-list input { transition: background-color .2s, border-color .2s; }
   .wish-list input:focus { background: #13234a; border-color: #f5d79a; }
   #toast { animation: notice 2.2s both; }
@@ -147,28 +152,30 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes notice {
-    0%,100% { opacity: 0; transform: translateY(-6px); }
-    12%,88% { opacity: 1; transform: translateY(0); }
+    0%,100% { opacity: 0; transform: translate(-50%,-6px); }
+    12%,88% { opacity: 1; transform: translate(-50%,0); }
   }
 
   /* 原生关闭与焦点还原即时生效，浏览器在离场过渡完成后再隐藏面板。 */
   #zone-list { transform-origin: 80% 0; }
-  #zone-list, dialog.panel, dialog::backdrop {
-    opacity: 0;
-    transition: opacity .16s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
-  }
-  #zone-list[hidden] { transform: translateY(-7px) scale(.97); }
-  dialog.panel:not([open]) { transform: translateY(12px) scale(.975); }
-  #zone-list:not([hidden]), dialog.panel[open], dialog[open]::backdrop {
-    opacity: 1;
-    transition-duration: .22s, .3s, .3s, .3s;
-    transition-timing-function: var(--tween);
-  }
-  dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
-  @starting-style {
-    #zone-list:not([hidden]) { opacity: 0; transform: translateY(-7px) scale(.97); }
-    dialog.panel[open] { opacity: 0; transform: translateY(12px) scale(.975); }
-    dialog[open]::backdrop { opacity: 0; }
+  @supports (transition: display .18s allow-discrete) and (overlay: auto) {
+    #zone-list, dialog.panel, dialog::backdrop {
+      opacity: 0;
+      transition: opacity .16s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+    }
+    #zone-list[hidden] { transform: translateY(-7px) scale(.97); }
+    dialog.panel:not([open]) { transform: translateY(12px) scale(.975); }
+    #zone-list:not([hidden]), dialog.panel[open], dialog[open]::backdrop {
+      opacity: 1;
+      transition-duration: .22s, .3s, .3s, .3s;
+      transition-timing-function: var(--tween);
+    }
+    dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+    @starting-style {
+      #zone-list:not([hidden]) { opacity: 0; transform: translateY(-7px) scale(.97); }
+      dialog.panel[open] { opacity: 0; transform: translateY(12px) scale(.975); }
+      dialog[open]::backdrop { opacity: 0; }
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

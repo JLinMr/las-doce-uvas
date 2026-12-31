@@ -1,10 +1,10 @@
 @media (max-width: 1340px) {
   #ritual { padding-top: max(78px,calc(var(--pad-top) + 50px)); }
-  :root { --dial: min(80vw,58svh); }
+  :root { --dial: min(80vw,calc(58 * var(--svh))); }
 }
 @media (max-width: 1140px), (max-aspect-ratio: 7/5) {
   #ritual { padding-top: max(82px,calc(var(--pad-top) + 55px)); }
-  :root { --dial: min(77vw,clamp(358px,56svh,675px)); }
+  :root { --dial: min(77vw,clamp(358px,calc(56 * var(--svh)),675px)); }
 }
 @media (max-aspect-ratio: 6/5) {
   /* 灯光延伸到屏幕底部，降低文字背后的亮度。 */
@@ -14,19 +14,19 @@
 }
 @media (max-width: 640px) and (orientation: portrait) {
   .skyline {
-    --city-height: min(100vw, 46svh);
+    --city-height: min(100vw, calc(46 * var(--svh)));
     border-image-slice: 0 20% fill;
     border-image-width: 0 calc(var(--city-height) * 320 / 420);
   }
 }
 @media (max-width: 640px) {
   :root {
-    --pad-top: max(16px,env(safe-area-inset-top));
-    --pad-bottom: max(22px,env(safe-area-inset-bottom));
-    --dial: min(98vw,clamp(306px,51svh,506px));
+    --pad-top: max(16px,var(--safe-top));
+    --pad-bottom: max(22px,var(--safe-bottom));
+    --dial: min(98vw,clamp(306px,calc(51 * var(--svh)),506px));
     --title: min(8.8vw,46px);
   }
-  .topbar { padding-inline: 4vw; }
+  .topbar { --gutter: 4vw; }
   .wordmark { gap: 5px; font-size: clamp(21px,5.8vw,27px); }
   .wordmark img { width: 1.28em; }
   .tools { gap: 7px; }
@@ -38,15 +38,15 @@
   .zone-button .chevron { width: 13px; }
   .zone-button .globe { display: none; }
   #zone-list { right: -92px; width: min(322px,92vw); }
-  #ritual { padding: max(82px,calc(var(--pad-top) + 55px)) 0 max(var(--pad-bottom),5svh); }
-  .title-block { margin-bottom: clamp(10px,3svh,26px); }
+  #ritual { padding: max(82px,calc(var(--pad-top) + 55px)) 0 max(var(--pad-bottom),calc(5 * var(--svh))); }
+  .title-block { margin-bottom: clamp(10px,calc(3 * var(--svh)),26px); }
   #spanish { font-size: clamp(10px,2.65vw,13px); letter-spacing: .18em; gap: .7em; }
   #spanish::before, #spanish::after { width: 2.6em; }
-  .actions { gap: 3.3vw; margin-top: clamp(16px,3svh,27px); }
+  .actions { gap: 3.3vw; margin-top: clamp(16px,calc(3 * var(--svh)),27px); }
   .action { min-width: min(40.5vw,185px); height: 50px; font-size: 16px; padding-inline: .95em; }
   .hint { max-width: 94vw; letter-spacing: .045em; font-size: clamp(12px,3.35vw,15px); }
-  #cue { font-size: max(3.36cqw,11px); letter-spacing: .025em; }
-  .countdown span { font-size: max(3cqw,10px); }
+  #cue { font-size: max(calc(3.36 * var(--dial-unit)),11px); letter-spacing: .025em; }
+  .countdown span { font-size: max(calc(3 * var(--dial-unit)),10px); }
   dialog.panel { padding: 46px 20px 22px; }
   dialog h2 { font-size: clamp(18px,5.3vw,22px); }
   .wish-list { grid-template-columns: minmax(0,1fr); gap: 8px; }
@@ -69,7 +69,7 @@
   .zone-button .globe { display: inline; width: 16px; }
 }
 @media (max-width: 345px) {
-  .topbar { padding-inline: 3vw; }
+  .topbar { --gutter: 3vw; }
   .zone-button { font-size: 12px; padding-inline: 7px; }
   #zone-options button { font-size: 13px; padding-inline: 7px; gap: .3rem; }
   #zone-options time { font-size: 12px; }
@@ -78,7 +78,7 @@
   #preview::before { margin-inline: .6em .25em; }
 }
 @media (max-height: 720px) and (min-width: 641px) {
-  :root { --pad-top: 14px; --pad-bottom: 16px; --title: 36px; --dial: min(56svh,62vw); }
+  :root { --pad-top: max(14px,var(--safe-top)); --pad-bottom: max(16px,var(--safe-bottom)); --title: 36px; --dial: min(calc(56 * var(--svh)),62vw); }
   #ritual { padding: 20px 0; }
   .title-block { margin-bottom: 8px; }
   .wordmark { font-size: 24px; }
@@ -86,19 +86,20 @@
   .hint { margin-top: 11px; }
 }
 @media (max-height: 720px) and (min-width: 641px) and (max-width: 1340px) {
-  #ritual { padding-top: 68px; }
-  :root { --dial: max(294px,53svh); }
+  #ritual { padding-top: max(68px,calc(var(--pad-top) + 52px)); }
+  :root { --dial: max(294px,calc(53 * var(--svh))); }
 }
 @media (max-width: 640px) and (max-height: 700px) {
-  #ritual { padding-top: 74px; padding-bottom: var(--pad-bottom); }
+  #ritual { padding-top: max(74px,calc(var(--pad-top) + 48px)); padding-bottom: var(--pad-bottom); }
   .title-block { margin-bottom: 10px; }
   .actions { margin-top: 16px; }
   .hint { margin-top: 12px; }
 }
 @media (max-height: 595px) and (min-width: 540px) and (orientation: landscape) {
   :root {
-    --pad-top: max(10px,env(safe-area-inset-top));
-    --dial: min(44vw,max(248px,calc(100svh - 70px)));
+    --pad-top: max(10px,var(--safe-top));
+    --usable: calc(100vw - 2 * var(--safe-side));
+    --dial: min(calc(.44 * var(--usable)),max(248px,calc(100 * var(--svh) - 70px)));
     --title: clamp(22px,3.65vw,42px);
   }
   .wordmark { font-size: 22px; }
@@ -106,20 +107,20 @@
   .top-control { height: 36px; }
   .round { width: 36px; }
   .zone-button { padding-inline: 10px; font-size: 13px; }
-  #zone-list { right: -86px; max-height: calc(100dvh - 66px); }
+  #zone-list { right: -86px; max-height: calc(100 * var(--dvh) - var(--pad-top) - var(--safe-bottom) - 56px); }
   .zone-button .globe { display: none; }
   #ritual {
     display: grid;
-    grid-template-columns: var(--dial) minmax(0,min(48vw,490px));
+    grid-template-columns: var(--dial) minmax(0,min(calc(.48 * var(--usable)),490px));
     grid-template-rows: 1fr auto 1fr;
     column-gap: min(3vw,34px);
-    padding: 55px 0 12px;
+    padding: calc(var(--pad-top) + 45px) var(--safe-side) max(12px,var(--safe-bottom));
   }
   .dial { grid-area: 1 / 1 / 4 / 2; }
   .title-block { grid-area: 1 / 2; align-self: end; margin: 0; }
   #spanish { font-size: clamp(9px,1.42vw,13px); letter-spacing: .15em; gap: .55em; }
   #spanish::before, #spanish::after { width: 1.8em; }
-  .actions { grid-area: 2 / 2; gap: 1.6vw; margin-top: 5svh; }
+  .actions { grid-area: 2 / 2; gap: 1.6vw; margin-top: calc(5 * var(--svh)); }
   .action { height: 44px; min-width: min(20.8vw,170px); font-size: clamp(12px,2.1vw,16px); padding-inline: .74em; }
-  .hint { grid-area: 3 / 2; font-size: clamp(12px,1.7vw,15px); letter-spacing: 0; margin: 3svh auto auto; }
+  .hint { grid-area: 3 / 2; font-size: clamp(12px,1.7vw,15px); letter-spacing: 0; margin: calc(3 * var(--svh)) auto auto; }
 }

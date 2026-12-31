@@ -1,4 +1,7 @@
-@import "tailwindcss" source("../");
+/* Safari 15.3 和 Chromium 98 以前会忽略整个 @layer，按原有顺序直接引入。 */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css" source("../");
 @import "./base.css";
 @import "./page.css";
 @import "../ritual/dial.css";

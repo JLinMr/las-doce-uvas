@@ -43,7 +43,7 @@ function Clock({ scene, clockTime }) {
   }
   const parts = durationParts(start - now)
   return <>
-    <p id="cue">距离 <span id="year">{year}</span> 年还有<span id="days">{parts.days ? " " + parts.days + " 天" : ""}</span></p>
+    <p id="cue" data-days={parts.days || undefined}>距离 <span id="year">{year}</span> 年还有<span id="days">{parts.days ? " " + parts.days + " 天" : ""}</span></p>
     <ClockDigits {...parts} />
   </>
 }
@@ -98,7 +98,7 @@ function Progress({ beginning }) {
     draw()
     return () => cancelAnimationFrame(frame)
   }, [beginning])
-  return <svg className="beat-track pointer-events-none absolute inset-0 size-full -rotate-90" viewBox="0 0 600 600" aria-hidden="true">
+  return <svg className="beat-track pointer-events-none absolute inset-0 size-full" viewBox="0 0 600 600" aria-hidden="true">
     <circle ref={circle} id="beat-progress" cx="300" cy="300" r="211" fill="none" stroke="currentColor"
       strokeWidth="4" pathLength="1" strokeDasharray="1" />
   </svg>

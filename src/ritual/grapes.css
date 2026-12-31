@@ -3,7 +3,7 @@
   display: grid;
   place-items: center;
   width: 15.5%;
-  aspect-ratio: 1;
+  height: 15.5%;
   border-radius: 50%;
   transform: translate(-50%,-50%);
 }
@@ -27,21 +27,18 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: translate .48s cubic-bezier(.22,1.54,.36,1), transform .37s cubic-bezier(.22,1.48,.36,1), filter .2s;
+  transition: transform .37s cubic-bezier(.22,1.48,.36,1), filter .2s;
 }
 .grape[aria-expanded="false"]:where(:hover, :focus-visible, [data-hold]) .berry {
-  translate: 0 -.95cqw;
-  transform: rotate(6deg) scale(1.08);
-  filter: brightness(1.1) drop-shadow(0 .6cqw 1.1cqw #ffde7899);
+  transform: translateY(calc(-.95 * var(--dial-unit))) rotate(6deg) scale(1.08);
+  filter: brightness(1.1) drop-shadow(0 calc(.6 * var(--dial-unit)) calc(1.1 * var(--dial-unit)) #ffde7899);
 }
-.grape[data-hold="press"] .berry, .grape:focus-visible:active:not([data-hold]) .berry {
-  translate: 0 .7cqw;
-  transform: scale(1.07,.85);
+.grape[data-hold="press"] .berry, .grape:where(:focus-visible):active:not([data-hold]) .berry {
+  transform: translateY(calc(.7 * var(--dial-unit))) scale(1.07,.85);
   transition-duration: .1s;
 }
 .grape[data-hold="drag"] .berry {
-  translate: var(--pull);
-  transform: rotate(var(--tilt)) scale(1.08);
+  transform: translate(var(--pull)) rotate(var(--tilt)) scale(1.08);
   transition: none;
 }
 .grape[aria-expanded="false"]:where(:hover, :focus-visible, [data-hold])::before { opacity: .52; }
@@ -56,7 +53,7 @@
 .grape::before {
   border: 1px solid #ffe4a4;
   background: #101a3e;
-  box-shadow: 0 0 1.8cqw #ffc465aa,inset 0 0 1.5cqw #ffda7699;
+  box-shadow: 0 0 calc(1.8 * var(--dial-unit)) #ffc465aa,inset 0 0 calc(1.5 * var(--dial-unit)) #ffda7699;
 }
 .grape img, .bite {
   position: absolute;
@@ -68,11 +65,11 @@
   transform: rotate(var(--angle));
 }
 .grape img {
-  filter: drop-shadow(0 .55cqw .4cqw #02081b99) drop-shadow(0 1.2cqw 1cqw #06102278);
+  filter: drop-shadow(0 calc(.55 * var(--dial-unit)) calc(.4 * var(--dial-unit)) #02081b99) drop-shadow(0 calc(1.2 * var(--dial-unit)) var(--dial-unit) #06102278);
 }
 .grape .icon {
-  width: 8cqw;
-  height: 8cqw;
+  width: calc(8 * var(--dial-unit));
+  height: calc(8 * var(--dial-unit));
   opacity: 0;
   color: #ffdb8b;
   transition: opacity .24s, transform .35s;
@@ -83,30 +80,39 @@
   inset: 7%;
   opacity: 1;
   border: 1px solid #ebca8e85;
-  box-shadow: inset 0 0 2cqw #152a5999;
+  box-shadow: inset 0 0 calc(2 * var(--dial-unit)) #152a5999;
   background: #14224b;
 }
 .grape.eaten img, .grape.current::after { opacity: 0; }
 .bite, .juice { display: none; }
 .grape.current::before {
   border-color: #fff1b8;
-  box-shadow: inset 0 0 2cqw #ffcd7840,0 0 2cqw #ffc4656b;
+  box-shadow: inset 0 0 calc(2 * var(--dial-unit)) #ffcd7840,0 0 calc(2 * var(--dial-unit)) #ffc4656b;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .grape.current {
     z-index: 1;
     --eat: .88s ease-in-out var(--beat-delay, 0s) both;
-    /* 沿半径向内弹起，十二点位置避开标题，窄屏两侧也不会切掉果实。 */
-    --direction: calc(var(--order) * 30deg);
-    --lift-x: calc(-10% * sin(var(--direction)));
-    --lift-y: calc(10% * cos(var(--direction)));
   }
   .grape.current .berry {
     animation: eat var(--eat);
-    filter: drop-shadow(0 .7cqw .6cqw #070f2ba8) drop-shadow(0 0 1.35cqw #ffdc7380);
+    will-change: transform, opacity;
+    filter: drop-shadow(0 calc(.7 * var(--dial-unit)) calc(.6 * var(--dial-unit)) #070f2ba8) drop-shadow(0 0 calc(1.35 * var(--dial-unit)) #ffdc7380);
   }
-  .bite { display: block; mask-size: contain; mask-repeat: no-repeat; }
-  .bite .cut { animation: bite-cut var(--eat); }
+  /* 无蒙版时让原图弹起、淡出，避免露出 SVG 的矩形边缘。 */
+  .grape.current img { opacity: 1; }
+  @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+    .grape.current img { opacity: 0; }
+    .bite {
+      display: block;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+    .bite .cut { animation: bite-cut var(--eat); }
+  }
   @keyframes eat {
     0% { transform: none; }
     10% { transform: translateY(3%) scale(1.06,.92); }
@@ -125,7 +131,7 @@
     display: block;
     position: absolute;
     inset: 0;
-    rotate: var(--angle);
+    transform: rotate(var(--angle));
     pointer-events: none;
   }
   .juice i {
@@ -136,19 +142,20 @@
     height: 11%;
     border-radius: 55% / 38% 38% 72% 72%;
     background: radial-gradient(circle at 35% 22%, #fff 6%, #ffffbf 22%, #c2de58 72%);
-    box-shadow: 0 0 .8cqw #ffefa6a6;
+    box-shadow: 0 0 calc(.8 * var(--dial-unit)) #ffefa6a6;
     animation: juice-drop .46s calc(var(--beat-delay) + .26s) ease-out both;
   }
-  .juice i:first-child { --x: -2cqw; --y: -6cqw; rotate: -18deg; scale: .75; }
-  .juice i:nth-child(2) { --x: 4cqw; --y: -7cqw; rotate: 30deg; }
-  .juice i:last-child { --x: 6cqw; --y: -1cqw; rotate: 76deg; scale: .64; }
+  .juice i:first-child { --x: calc(-2 * var(--dial-unit)); --y: calc(-6 * var(--dial-unit)); --drop: rotate(-18deg) scale(.75); }
+  .juice i:nth-child(2) { --x: calc(4 * var(--dial-unit)); --y: calc(-7 * var(--dial-unit)); --drop: rotate(30deg); }
+  .juice i:last-child { --x: calc(6 * var(--dial-unit)); --y: calc(-1 * var(--dial-unit)); --drop: rotate(76deg) scale(.64); }
   .grape:first-child .juice { top: 14%; }
-  .grape:first-child .juice i { --y: -3.8cqw; }
-  .grape:nth-child(4) .juice i { --x: 1.5cqw; }
+  .grape:first-child .juice i { --y: calc(-3.8 * var(--dial-unit)); }
+  .grape:nth-child(4) .juice i { --x: calc(1.5 * var(--dial-unit)); }
   @keyframes juice-drop {
-    from { opacity: 0; translate: 0 0; transform: scale(.3); }
-    20%, 48% { opacity: 1; transform: scale(1); }
-    to { opacity: 0; translate: var(--x) var(--y); transform: scale(.2); }
+    from { opacity: 0; transform: translate(0,0) var(--drop) scale(.3); }
+    20%, 48% { opacity: 1; }
+    38% { transform: translate(calc(.6 * var(--x)),calc(.6 * var(--y))) var(--drop) scale(1); }
+    to { opacity: 0; transform: translate(var(--x),var(--y)) var(--drop) scale(.2); }
   }
   .grape.current::before {
     animation: seal .45s calc(var(--beat-delay) + .65s) var(--tween) backwards;
