@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "Song";
+  src: url("/fonts/headline.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noche";
+  src: url("/fonts/brand.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clock";
+  src: url("/fonts/clock.woff2") format("woff2");
+  font-weight: 500;
+  /* 让数字的可见轮廓与行框的中点重合。 */
+  ascent-override: 90%;
+  descent-override: 13%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sans SC";
+  src: url("/fonts/body.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sans SC Extra";
+  src: url("/fonts/supplement.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --color-gold: #f6d393;
+  --color-cream: #fff1d2;
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft Yahei", "Sans SC", "Sans SC Extra", sans-serif;
+  --font-serif: Song, "Songti SC", "Sans SC", "Sans SC Extra", serif;
+}
+
+:root {
+  color-scheme: dark;
+  --pad-top: max(22px, env(safe-area-inset-top));
+  --pad-bottom: max(24px, env(safe-area-inset-bottom));
+  --tween: cubic-bezier(.23,.7,.33,1);
+  --dial: min(84vw, clamp(374px, 60svh, 710px));
+  --title: clamp(38px, 5.75svh, 70px);
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+  background: #08102b;
+  color: var(--color-cream);
+  -webkit-tap-highlight-color: transparent;
+}
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #fff1a7;
+  outline-offset: 4px;
+}
+.icon {
+  width: 1.33rem;
+  height: 1.33rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}

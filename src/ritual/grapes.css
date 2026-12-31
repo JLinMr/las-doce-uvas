@@ -1,0 +1,181 @@
+.grape {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 15.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+.grape:enabled {
+  touch-action: none;
+  cursor: grab;
+  -webkit-touch-callout: none;
+}
+.grape[aria-expanded="false"]:where(:hover, :focus-visible, [data-hold]) { z-index: 1; }
+.grape[data-hold] { cursor: grabbing; }
+.grape[aria-expanded="true"] .berry { visibility: hidden; }
+.grape[aria-expanded="true"]::before { opacity: .86; border-style: dashed; }
+.grape[aria-expanded="true"]::after, .grape.current::after {
+  inset: 36%;
+  opacity: 1;
+  background: #ffe7ac;
+  border: 0;
+  clip-path: polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+.berry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: translate .48s cubic-bezier(.22,1.54,.36,1), transform .37s cubic-bezier(.22,1.48,.36,1), filter .2s;
+}
+.grape[aria-expanded="false"]:where(:hover, :focus-visible, [data-hold]) .berry {
+  translate: 0 -.95cqw;
+  transform: rotate(6deg) scale(1.08);
+  filter: brightness(1.1) drop-shadow(0 .6cqw 1.1cqw #ffde7899);
+}
+.grape[data-hold="press"] .berry, .grape:focus-visible:active:not([data-hold]) .berry {
+  translate: 0 .7cqw;
+  transform: scale(1.07,.85);
+  transition-duration: .1s;
+}
+.grape[data-hold="drag"] .berry {
+  translate: var(--pull);
+  transform: rotate(var(--tilt)) scale(1.08);
+  transition: none;
+}
+.grape[aria-expanded="false"]:where(:hover, :focus-visible, [data-hold])::before { opacity: .52; }
+.grape[data-hold="drag"]::before { opacity: .9; border-style: dashed; }
+.grape::before, .grape::after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  opacity: 0;
+}
+.grape::before {
+  border: 1px solid #ffe4a4;
+  background: #101a3e;
+  box-shadow: 0 0 1.8cqw #ffc465aa,inset 0 0 1.5cqw #ffda7699;
+}
+.grape img, .bite {
+  position: absolute;
+  width: 130%;
+  max-width: none;
+  left: -15%;
+  top: -18%;
+  pointer-events: none;
+  transform: rotate(var(--angle));
+}
+.grape img {
+  filter: drop-shadow(0 .55cqw .4cqw #02081b99) drop-shadow(0 1.2cqw 1cqw #06102278);
+}
+.grape .icon {
+  width: 8cqw;
+  height: 8cqw;
+  opacity: 0;
+  color: #ffdb8b;
+  transition: opacity .24s, transform .35s;
+  transform: scale(.65);
+}
+.grape.eaten .icon { opacity: 1; transform: scale(1); transition: none; }
+.grape.eaten::before {
+  inset: 7%;
+  opacity: 1;
+  border: 1px solid #ebca8e85;
+  box-shadow: inset 0 0 2cqw #152a5999;
+  background: #14224b;
+}
+.grape.eaten img, .grape.current::after { opacity: 0; }
+.bite, .juice { display: none; }
+.grape.current::before {
+  border-color: #fff1b8;
+  box-shadow: inset 0 0 2cqw #ffcd7840,0 0 2cqw #ffc4656b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grape.current {
+    z-index: 1;
+    --eat: .88s ease-in-out var(--beat-delay, 0s) both;
+    /* 沿半径向内弹起，十二点位置避开标题，窄屏两侧也不会切掉果实。 */
+    --direction: calc(var(--order) * 30deg);
+    --lift-x: calc(-10% * sin(var(--direction)));
+    --lift-y: calc(10% * cos(var(--direction)));
+  }
+  .grape.current .berry {
+    animation: eat var(--eat);
+    filter: drop-shadow(0 .7cqw .6cqw #070f2ba8) drop-shadow(0 0 1.35cqw #ffdc7380);
+  }
+  .bite { display: block; mask-size: contain; mask-repeat: no-repeat; }
+  .bite .cut { animation: bite-cut var(--eat); }
+  @keyframes eat {
+    0% { transform: none; }
+    10% { transform: translateY(3%) scale(1.06,.92); }
+    27% { transform: translate(var(--lift-x),var(--lift-y)) rotate(-8deg) scale(1.16); }
+    35% { transform: translate(-3%,4%) rotate(-13deg) scale(1.13,.99); }
+    51% { transform: translate(var(--lift-x),var(--lift-y)) rotate(-3deg) scale(1.11); }
+    69% { transform: translate(-3%,2%) rotate(-8deg) scale(1.06); opacity: 1; }
+    90%, 100% { transform: translate(10%,-12%) rotate(8deg) scale(.82); opacity: 0; }
+  }
+  @keyframes bite-cut {
+    0%, 26% { transform: translate(55%,-55%); }
+    34%, 71% { transform: translate(0,0); }
+    89%, 100% { transform: translate(-64%,64%); }
+  }
+  .juice {
+    display: block;
+    position: absolute;
+    inset: 0;
+    rotate: var(--angle);
+    pointer-events: none;
+  }
+  .juice i {
+    position: absolute;
+    left: 62%;
+    top: 22%;
+    width: 7%;
+    height: 11%;
+    border-radius: 55% / 38% 38% 72% 72%;
+    background: radial-gradient(circle at 35% 22%, #fff 6%, #ffffbf 22%, #c2de58 72%);
+    box-shadow: 0 0 .8cqw #ffefa6a6;
+    animation: juice-drop .46s calc(var(--beat-delay) + .26s) ease-out both;
+  }
+  .juice i:first-child { --x: -2cqw; --y: -6cqw; rotate: -18deg; scale: .75; }
+  .juice i:nth-child(2) { --x: 4cqw; --y: -7cqw; rotate: 30deg; }
+  .juice i:last-child { --x: 6cqw; --y: -1cqw; rotate: 76deg; scale: .64; }
+  .grape:first-child .juice { top: 14%; }
+  .grape:first-child .juice i { --y: -3.8cqw; }
+  .grape:nth-child(4) .juice i { --x: 1.5cqw; }
+  @keyframes juice-drop {
+    from { opacity: 0; translate: 0 0; transform: scale(.3); }
+    20%, 48% { opacity: 1; transform: scale(1); }
+    to { opacity: 0; translate: var(--x) var(--y); transform: scale(.2); }
+  }
+  .grape.current::before {
+    animation: seal .45s calc(var(--beat-delay) + .65s) var(--tween) backwards;
+  }
+  .grape.current .icon {
+    stroke-dasharray: 21;
+    animation: draw-check .32s calc(var(--beat-delay) + .76s) ease-out backwards;
+  }
+  .grape.current::after {
+    inset: 22% 22% auto auto;
+    width: 21%;
+    height: 21%;
+    animation: glint .42s calc(var(--beat-delay) + 1s) ease-out both;
+  }
+  @keyframes seal {
+    from { opacity: 0; transform: scale(.55); }
+    58% { opacity: 1; transform: scale(1.08); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes draw-check {
+    from { stroke-dashoffset: 21; opacity: 0; }
+    15% { opacity: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes glint {
+    from { opacity: 0; transform: scale(.1) rotate(-35deg); }
+    34% { opacity: 1; transform: scale(1.18); }
+    to { opacity: 0; transform: scale(.2) rotate(50deg); }
+  }
+}

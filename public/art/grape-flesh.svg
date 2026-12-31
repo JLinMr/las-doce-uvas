@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="rind" cx=".38" cy=".28" r=".75">
+      <stop stop-color="#feffcb"/><stop offset=".59" stop-color="#e2ec71"/>
+      <stop offset=".86" stop-color="#a3be2e"/><stop offset=".97" stop-color="#819b22"/><stop offset="1" stop-color="#576e19"/>
+    </radialGradient>
+    <radialGradient id="flesh" cx=".46" cy=".43" r=".57">
+      <stop stop-color="#fffbd7"/><stop offset=".51" stop-color="#faf6b4"/>
+      <stop offset=".8" stop-color="#e9ed87"/><stop offset=".96" stop-color="#cee469"/><stop offset="1" stop-color="#b3ce49"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#ffffec"/><stop offset=".52" stop-color="#ffffaf" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f8fc9b"/>
+    </linearGradient>
+    <radialGradient id="dew" cx=".4" cy=".3" r=".7">
+      <stop stop-color="#fffffd"/><stop offset=".35" stop-color="#ffffc6" stop-opacity=".55"/>
+      <stop offset=".68" stop-color="#a4bb38" stop-opacity=".65"/><stop offset="1" stop-color="#f3fb97"/>
+    </radialGradient>
+    <g id="pores" fill="#fffecd">
+      <ellipse cx="184" cy="26" rx="2" ry="6" opacity=".5"/>
+      <ellipse cx="200" cy="33" rx="3.4" ry="8" opacity=".62"/>
+      <ellipse cx="209" cy="26" rx="2.3" ry="4" opacity=".82"/>
+      <ellipse cx="223" cy="40" rx="2" ry="5" opacity=".5" transform="rotate(9 223 40)"/>
+      <ellipse cx="238" cy="31" rx="2" ry="3.2" opacity=".42"/>
+      <path d="M247 32q-4 13-10 19 6-4 14-18Z" opacity=".5"/>
+      <path d="M212 21q-1 18-4 26 5-9 8-24Z" opacity=".48"/>
+    </g>
+    <g id="edge">
+      <use href="#pores"/><use href="#pores" transform="rotate(22 200 200)"/>
+      <use href="#pores" transform="rotate(46 200 200)"/><use href="#pores" transform="rotate(68 200 200)"/>
+    </g>
+    <g id="drop">
+      <circle r="8" fill="url(#dew)"/><ellipse rx="2.1" ry="1.4" cx="-2.7" cy="-3.2" fill="#fffef5" transform="rotate(-30)"/>
+    </g>
+  </defs>
+  <path fill="url(#rind)" stroke="#d4e671" stroke-width="1.8" d="M198 5C308 2 390 90 393 196S315 396 205 396C94 396 5 311 7 201S86 6 198 5Z"/>
+  <path fill="url(#flesh)" stroke="url(#rim)" stroke-width="3" d="M197 15C292 10 352 82 373 137Q389 205 375 251C352 329 282 384 203 384S48 335 24 247Q12 198 27 134C49 70 114 14 197 15Z"/>
+  <g opacity=".77">
+    <use href="#edge"/><use href="#edge" transform="rotate(90 200 200)"/>
+    <use href="#edge" transform="rotate(180 200 200)"/><use href="#edge" transform="rotate(270 200 200)"/>
+  </g>
+  <path d="M48 106Q86 23 187 15C127 27 84 66 48 106Z" fill="white" opacity=".52"/>
+  <path d="M89 75Q115 44 155 39Q117 52 89 75Z" fill="#ffffed"/>
+  <path d="M320 317Q275 375 200 373Q261 368 320 317Z" fill="#feffd3" opacity=".8"/>
+  <use href="#drop" x="98" y="84"/><use href="#drop" transform="translate(110 89) scale(.42)"/>
+  <use href="#drop" transform="translate(79 104) scale(.52)"/>
+  <use href="#drop" transform="translate(303 299) scale(.83)"/>
+  <use href="#drop" transform="translate(290 299) scale(.38)"/>
+  <use href="#drop" transform="translate(315 282) scale(.45)"/>
+</svg>

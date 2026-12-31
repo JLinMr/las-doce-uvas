@@ -1,0 +1,136 @@
+.dial {
+  width: var(--dial);
+  height: var(--dial);
+  container-type: inline-size;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dial > img { filter: drop-shadow(0 12px 30px #04092166); }
+.leaves img {
+  position: absolute;
+  width: 17%;
+  filter: drop-shadow(0 4px 4px #050a2794);
+}
+.leaves img:nth-child(1) { top: 3%; left: 22%; transform: rotate(-58deg); }
+.leaves img:nth-child(2) { top: 9.5%; left: 16%; width: 13%; transform: rotate(-94deg); }
+.leaves img:nth-child(3) { top: 5%; right: 23%; transform: rotate(53deg); width: 14%; }
+.leaves img:nth-child(4) { bottom: 8.5%; right: 17.5%; transform: rotate(113deg); width: 15%; }
+.leaves img:nth-child(5) { bottom: 5%; right: 22%; transform: rotate(160deg); width: 12%; }
+.leaves img:nth-child(6) { bottom: 11%; left: 15%; transform: rotate(-113deg); width: 13%; }
+.beat-track { color: #fff2a7; filter: drop-shadow(0 0 6px #ffd07c); }
+
+/* 数字固定在正中一行，铃铛、提示和两行愿望都不会把它挤偏。 */
+.dial-center {
+  --row: 10.5cqw;
+  grid-template: repeat(5, var(--row)) / 100%;
+}
+.bell {
+  grid-area: 1 / 1;
+  width: 9.5cqw;
+  filter: drop-shadow(0 .32cqw 1.6cqw #ffc66954);
+  transform-origin: 50% 10%;
+}
+.ringing { animation: ring .95s ease-out; }
+@keyframes ring {
+  0%,100% { transform: rotate(0); }
+  15% { transform: rotate(22deg); }
+  31% { transform: rotate(-19deg); }
+  47% { transform: rotate(12deg); }
+  63% { transform: rotate(-9deg); }
+  79% { transform: rotate(4deg); }
+}
+#cue {
+  grid-area: 2 / 1;
+  font-size: 3.28cqw;
+  line-height: 1.65;
+  letter-spacing: .1em;
+  color: #ffe6b8;
+}
+#cue:has(#days:not(:empty)) { font-size: 3.06cqw; letter-spacing: .04em; }
+#days:not(:empty) { color: #ffda8e; }
+.countdown { grid-area: 3 / 1; }
+.countdown div { position: relative; width: 14.55cqw; }
+.countdown b {
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+  font: 500 10.35cqw/1.1 Clock,Georgia,serif;
+  color: #fff2ce;
+  text-shadow: 0 .2cqw 2cqw #ffd5872b;
+}
+.countdown em {
+  position: relative;
+  width: .63em;
+  font-style: normal;
+}
+.countdown i {
+  width: 1.05cqw;
+  height: 1.05cqw;
+  margin: 0 1cqw;
+  border-radius: 50%;
+  box-shadow: 0 -1.625cqw #fcda99, 0 1.625cqw #fcda99;
+}
+.countdown span {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% + var(--row));
+  translate: 0 -50%;
+  font-size: 2.76cqw;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  color: #ebd9b7;
+}
+.flourish { grid-area: 5 / 1; gap: 1.8cqw; height: 2.4cqw; color: #f1cc86; }
+.flourish svg { width: 2.4cqw; }
+.flourish::before,.flourish::after { width: 8cqw; }
+.round-display {
+  grid-area: 3 / 1 / span 2;
+  width: 100%;
+  display: grid;
+  grid-template: repeat(2, var(--row)) / 100%;
+  place-items: center;
+}
+.clock-out, #round-number, #ring-clock { grid-area: 1 / 1; }
+#round-number b { display: block; font: 500 9.5cqw/1.06 Clock,serif; color: #ffe7a3; }
+#ring-clock .countdown span { display: none; }
+@keyframes wish-in {
+  from { opacity: 0; transform: translateY(.45em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wish-text {
+  display: block;
+  max-width: 46.8cqw;
+  font-size: 3.75cqw;
+  line-height: 1.32;
+  letter-spacing: .09em;
+  overflow-wrap: anywhere;
+  max-height: calc(2 * 1.32em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  text-wrap: balance;
+}
+.wish-text::-webkit-scrollbar { display: none; }
+.round-display #wish { grid-area: 2 / 1; }
+[data-phase="countdown"] #round-number b {
+  font-size: 12cqw;
+  animation: count-in .44s var(--tween);
+}
+.clock-out { animation: clock-out .3s ease-in both; }
+.switching #round-number, .switching #wish { animation: reveal-count .52s var(--tween) both; }
+@keyframes clock-out {
+  to { opacity: 0; transform: scale(.65) translateY(-1.8cqw); }
+}
+@keyframes reveal-count {
+  0%, 35% { opacity: 0; transform: translateY(2cqw); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes count-in {
+  from { opacity: .3; transform: scale(.68); }
+  to { opacity: 1; transform: scale(1); }
+}
+[data-mode="done"] .bell { display: none; }
+[data-mode="done"] #cue { font: italic 600 5.1cqw/1.35 Noche,serif; }

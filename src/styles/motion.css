@@ -1,0 +1,176 @@
+/* 光点从十二点前一格起跑，每经过一格，落下一颗葡萄。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] #night { animation: intro-night 1.16s ease-out; }
+  [data-intro] .skyline { animation: intro-rise .85s var(--tween); }
+  [data-intro] .gleam svg { animation: twinkle .72s .16s backwards; }
+  [data-intro] #spanish { animation: intro-rise .6s .08s var(--tween) backwards; }
+  [data-intro] .dial > img { animation: intro-dial .62s var(--tween); }
+  [data-intro] .leaves { animation: intro-dial .58s .08s var(--tween) backwards; }
+  [data-intro] .dial-center { animation: intro-rise .55s .12s var(--tween) backwards; }
+  [data-intro] #grapes {
+    --step: 45ms;
+    --start: 140ms;
+  }
+  [data-intro] #grapes::before, [data-intro] #grapes::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: intro-orbit calc(13 * var(--step)) var(--start) linear both;
+  }
+  [data-intro] #grapes::before {
+    background: conic-gradient(transparent 300deg, #ffdf89 358deg, #fff9d6);
+    mask: radial-gradient(closest-side, transparent 83.6%, black 84.2% 84.6%, transparent 85.2%);
+  }
+  [data-intro] #grapes::after {
+    background: radial-gradient(circle 4.5cqw at 50% 7.8%, #fff 7%, #fff3b6 16%, #ffcd676e 40%, transparent);
+  }
+  [data-intro] .grape {
+    animation: intro-grape .42s var(--tween) backwards;
+    animation-delay: calc(var(--start) + (var(--order) + 1) * var(--step));
+  }
+  /* 点击区域从第一帧起就固定，只有按钮里的文字和图标浮入。 */
+  [data-intro] .actions { animation: intro-controls .5s .22s var(--tween) backwards; }
+  [data-intro] .action :is(span, .icon) { animation-delay: .28s; animation-fill-mode: backwards; }
+  [data-intro] #hint { animation-delay: .42s; animation-fill-mode: backwards; }
+  @keyframes intro-controls {
+    from { opacity: .38; }
+    to { opacity: 1; }
+  }
+  @keyframes intro-night {
+    from { opacity: .42; }
+    to { opacity: 1; }
+  }
+  @keyframes intro-rise {
+    from { opacity: .12; translate: 0 10px; }
+    to { opacity: 1; translate: 0; }
+  }
+  @keyframes intro-dial {
+    from { opacity: .28; transform: scale(.79) rotate(-12deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes intro-orbit {
+    from { opacity: 0; transform: rotate(-30deg); }
+    7%, 92% { opacity: 1; }
+    to { opacity: 0; transform: rotate(360deg); }
+  }
+  @keyframes intro-grape {
+    from { opacity: 0; transform: translate(-50%,-50%) scale(.24); }
+    60% { opacity: 1; transform: translate(-50%,-50%) scale(1.09); }
+    to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  }
+}
+
+/* 计时和声音独立运行。只对实际发生变化的数字、文案和控件做过渡。 */
+@media (prefers-reduced-motion: no-preference) {
+  .countdown em[data-previous] {
+    animation: roll-digit .27s cubic-bezier(.18,.71,.25,1);
+  }
+  .countdown em[data-previous]::before {
+    content: attr(data-previous) / "";
+    position: absolute;
+    inset: -100% 0 100%;
+    opacity: .76;
+  }
+  @keyframes roll-digit {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  #cue, #zone-name, #local-clock { animation: slide-in .29s var(--tween); }
+  .dial-center > .countdown, #ring-clock { animation: unfold-clock .44s var(--tween); }
+  [data-phase="ring"] #wish { animation: wish-in .48s var(--tween) both; }
+  [data-phase="ring"] .dial-center::before {
+    content: "";
+    position: absolute;
+    inset: 15%;
+    border: 1px solid #ffe2a1;
+    border-radius: 50%;
+    box-shadow: 0 0 2cqw #ffdc8f66, inset 0 0 2cqw #ffdc8f44;
+    animation: midnight-wave .9s ease-out both;
+  }
+  @keyframes unfold-clock {
+    from { opacity: .55; transform: scale(.86); }
+    65% { transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes midnight-wave {
+    from { opacity: 0; transform: scale(.6); }
+    22% { opacity: .95; }
+    to { opacity: 0; transform: scale(1.18); }
+  }
+  @keyframes slide-in {
+    from { opacity: .18; translate: 0 var(--rise, .32em); }
+    to { opacity: 1; translate: 0; }
+  }
+
+  /* 结束时金色勾沿顺时针依次点亮，退出时只恢复已经吃掉的葡萄。 */
+  [data-phase="done"] .grape .icon {
+    animation: luck-wave .56s ease-in-out calc(var(--order) * 55ms);
+  }
+  .grape.eaten:not(.current) img { scale: .42; }
+  .grape:not(.eaten) img {
+    transition: opacity .29s ease-out, scale .45s cubic-bezier(.3,1.42,.48,1);
+    transition-delay: calc(var(--order) * 28ms);
+  }
+  .grape:not(.eaten)::before { transition: opacity .26s; }
+  .title-block h1 { animation: slide-in .45s var(--tween); }
+  [data-phase="done"] .title-block h1,
+  [data-phase="done"] #round-number { animation: greet .72s var(--tween) both; }
+  [data-phase="done"] .gleam svg { animation: twinkle .84s .12s both; }
+  [data-phase="done"] #wish { animation: wish-in .55s .12s var(--tween) both; }
+  @keyframes luck-wave {
+    45% { scale: 1.27; color: #fff6ce; filter: drop-shadow(0 0 1.3cqw #ffca61); }
+  }
+  @keyframes greet {
+    from { opacity: .14; transform: translateY(.22em) scale(.85); }
+    60% { transform: translateY(0) scale(1.045); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes twinkle {
+    from { opacity: 0; scale: .3; rotate: -30deg; }
+    55% { opacity: 1; scale: 1.35; rotate: 12deg; }
+    to { scale: 1; rotate: 0deg; }
+  }
+
+  .actions .action, .actions .action span, #hint { animation: slide-in .34s var(--tween); }
+  .actions .action, #hint { --rise: 0px; }
+  .actions .action span { --rise: .32em; }
+  .action .icon, #volume .icon { animation: icon-in .3s var(--tween); }
+  .top-control { transition: background .2s, border-color .2s, scale .18s; }
+  .top-control:enabled:active { scale: .95; }
+  #zone-options button, .wish-list input { transition: background-color .2s, border-color .2s; }
+  .wish-list input:focus { background: #13234a; border-color: #f5d79a; }
+  #toast { animation: notice 2.2s both; }
+  @keyframes icon-in {
+    from { opacity: .25; transform: rotate(-14deg) scale(.76); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes notice {
+    0%,100% { opacity: 0; transform: translateY(-6px); }
+    12%,88% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 原生关闭与焦点还原即时生效，浏览器在离场过渡完成后再隐藏面板。 */
+  #zone-list { transform-origin: 80% 0; }
+  #zone-list, dialog.panel, dialog::backdrop {
+    opacity: 0;
+    transition: opacity .16s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+  }
+  #zone-list[hidden] { transform: translateY(-7px) scale(.97); }
+  dialog.panel:not([open]) { transform: translateY(12px) scale(.975); }
+  #zone-list:not([hidden]), dialog.panel[open], dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: .22s, .3s, .3s, .3s;
+    transition-timing-function: var(--tween);
+  }
+  dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+  @starting-style {
+    #zone-list:not([hidden]) { opacity: 0; transform: translateY(-7px) scale(.97); }
+    dialog.panel[open] { opacity: 0; transform: translateY(12px) scale(.975); }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

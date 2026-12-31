@@ -1,0 +1,111 @@
+#night {
+  background:
+    radial-gradient(ellipse 38% 58% at 50% 42%, #293d8073, transparent 98%),
+    radial-gradient(ellipse 72% 50% at 10% 89%, #71457966, transparent 80%),
+    radial-gradient(ellipse 65% 43% at 96% 90%, #95598159, transparent 92%),
+    linear-gradient(180deg, #060c28 0%, #101c47 45%, #263971 74%, #574d80 89%, #0b1332 100%);
+}
+.skyline {
+  /* 原图 1600 × 420。左右各保留 360px 原比例，只让中间的街区随屏宽伸缩。 */
+  --city-height: clamp(34svh, 26.25vw, 47svh);
+  height: var(--city-height);
+  border-style: solid;
+  border-image: url("/madrid.svg") 0 22.5% fill / 0 calc(var(--city-height) * 360 / 420) stretch;
+  /* 窄屏只裁掉地标外侧的街道，钟楼中心在原图横坐标 222px。 */
+  inset-inline: min(0px, calc(14vw - var(--city-height) * 222 / 420));
+}
+.skyline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 27% 62% at 50% 93%, #060b21ef 10%, transparent),
+    linear-gradient(to top, #060b21e6, transparent 18%);
+}
+.topbar { padding: var(--pad-top) clamp(24px,3.35vw,72px) 0; }
+.wordmark {
+  gap: .56rem;
+  color: #f9daa1;
+  font: italic 600 clamp(26px,2.1vw,35px)/1 "Noche", Georgia, serif;
+}
+.wordmark img { width: 1.24em; }
+.wordmark span { padding-bottom: .07em; }
+.tools { gap: 12px; }
+.top-control {
+  height: 44px;
+  border: 1px solid #f0dfbe54;
+  border-radius: 999px;
+  background: #0e193cad;
+  backdrop-filter: blur(10px);
+  transition: background .2s, border-color .2s;
+}
+.top-control .icon { color: #f8dfac; }
+.round { width: 44px; }
+.zone-button {
+  gap: 10px;
+  padding: 0 15px;
+  font-size: 14px;
+  letter-spacing: .025em;
+}
+#zone-name { white-space: nowrap; }
+.zone-button .globe { width: 18px; }
+.zone-button .chevron { width: 16px; transition: transform .22s; }
+.zone-button[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+#local-clock { font: 500 15px/1.25 "Segoe UI",Arial,sans-serif; letter-spacing: .05em; color: #ffe0a1; }
+#source-link {
+  position: fixed;
+  right: clamp(24px,3.35vw,72px);
+  bottom: max(12px,env(safe-area-inset-bottom));
+  z-index: 20;
+  color: #d6c99f;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 6px #060d27;
+  text-underline-offset: 3px;
+  opacity: .78;
+}
+#source-link:hover { color: #fff0bb; opacity: 1; }
+
+#ritual {
+  padding: max(var(--pad-top),5svh) 0 max(var(--pad-bottom),4svh);
+  overflow: clip;
+}
+.title-block { margin-bottom: clamp(5px,1.3svh,18px); }
+h1 {
+  display: inline-block;
+  font: 700 var(--title)/1.32 var(--font-serif);
+  letter-spacing: .105em;
+  text-indent: .105em;
+}
+#title {
+  background: linear-gradient(#fff8df 12%,#ffebbf 50%,#efbf70);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px #ffce6927);
+}
+.gleam {
+  position: absolute;
+  top: 50%;
+  color: #ffd889;
+  width: .73em;
+  height: .81em;
+  transform: translateY(-50%);
+}
+.gleam.left { left: -1.12em; }
+.gleam.right { right: -1.12em; transform: translateY(-50%) scaleX(-1); }
+.gleam svg { position: absolute; inset: .22em auto auto 0; width: .54em; height: .54em; filter: drop-shadow(0 0 5px #ffd3765c); }
+.gleam svg + svg { inset: .07em 0 auto auto; width: .25em; height: .25em; }
+#spanish {
+  gap: 1em;
+  margin-top: .56em;
+  font: 500 clamp(11px,1.48svh,17px)/1.45 Georgia, "Times New Roman",serif;
+  letter-spacing: .24em;
+  color: #efce90;
+}
+#spanish::before, #spanish::after, .flourish::before, .flourish::after {
+  content: "";
+  height: 1px;
+  width: 3.4em;
+  background: linear-gradient(to right,transparent,#f5d18eab);
+}
+#spanish::after, .flourish::after { transform: rotate(180deg); }

@@ -1,0 +1,67 @@
+.wish-list input {
+  border-radius: 12px;
+  border: 1px solid #e3c89054;
+  background: #0b1634;
+  padding: .63em .75em;
+  font-size: 16px;
+  line-height: 1.4;
+  width: 100%;
+  min-width: 0;
+}
+
+#wish-editor { width: 695px; }
+.wish-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px; }
+.wish-list input::placeholder { color: #b3bbd9; }
+
+/* 以真葡萄的轮廓为蒙版，沿弧线将一整片果皮卷至右下方。 */
+#grapes:has(.open-grape) + .dial-center { opacity: 0; }
+.open-grape {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  color: #334114;
+  cursor: zoom-out;
+}
+.wish-fruit {
+  position: absolute;
+  inset: 22%;
+  filter: drop-shadow(0 1.6cqw 1.8cqw #02061d88);
+}
+.flesh, .skin, .wish-copy { position: absolute; inset: 0; }
+.flesh { background: url("/art/grape-flesh.svg") center / contain no-repeat; }
+.skin {
+  inset: -18% -15% -12%;
+  mask: var(--photo) center / 100% 100% no-repeat;
+}
+.peel-photo {
+  position: absolute;
+  inset: 0;
+  background: var(--photo) center / 100% 100% no-repeat;
+  clip-path: ellipse(96% 100% at 86% 173%);
+}
+.peel-edge {
+  position: absolute;
+  left: -10%;
+  top: 73%;
+  width: 192%;
+  height: 200%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side,
+    transparent 89%, #64731c36 91%, #5665169c 93%, #bacd48 94%,
+    #ecf677 97%, #fcffc8 99.4%, #bdd553 100%);
+  box-shadow: 0 -.45cqw 1.2cqw #71801c42;
+}
+.wish-copy { display: grid; place-items: center; }
+.wish-month { position: absolute; top: 22%; color: #4a5d17; font-size: 3.15cqw; letter-spacing: .08em; }
+.wish-copy > .icon { position: absolute; top: 34%; width: 2.7cqw; height: 2.7cqw; color: #859132; }
+.wish-copy .wish-text {
+  grid-area: 1 / 1;
+  max-width: 43cqw;
+  font-size: 4.35cqw;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.46;
+  max-height: calc(3 * 1.46em);
+  /* 三行文字的顶端也要留在星标下方。 */
+  translate: 0 max(1.6cqw, 50% - 5.5cqw);
+}

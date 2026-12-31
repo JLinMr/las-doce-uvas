@@ -1,0 +1,125 @@
+@media (max-width: 1340px) {
+  #ritual { padding-top: max(78px,calc(var(--pad-top) + 50px)); }
+  :root { --dial: min(80vw,58svh); }
+}
+@media (max-width: 1140px), (max-aspect-ratio: 7/5) {
+  #ritual { padding-top: max(82px,calc(var(--pad-top) + 55px)); }
+  :root { --dial: min(77vw,clamp(358px,56svh,675px)); }
+}
+@media (max-aspect-ratio: 6/5) {
+  /* 灯光延伸到屏幕底部，降低文字背后的亮度。 */
+  .skyline::after {
+    background: linear-gradient(to top, #060b21c7, #060b21a8 38%, transparent 56%);
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .skyline {
+    --city-height: min(100vw, 46svh);
+    border-image-slice: 0 20% fill;
+    border-image-width: 0 calc(var(--city-height) * 320 / 420);
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --pad-top: max(16px,env(safe-area-inset-top));
+    --pad-bottom: max(22px,env(safe-area-inset-bottom));
+    --dial: min(98vw,clamp(306px,51svh,506px));
+    --title: min(8.8vw,46px);
+  }
+  .topbar { padding-inline: 4vw; }
+  .wordmark { gap: 5px; font-size: clamp(21px,5.8vw,27px); }
+  .wordmark img { width: 1.28em; }
+  .tools { gap: 7px; }
+  .top-control { height: 39px; }
+  .round { width: 39px; }
+  .zone-button { padding: 0 10px; gap: 6px; font-size: 13px; }
+  #local-clock { font-size: 13px; letter-spacing: .025em; }
+  .top-control .icon { width: 19px; }
+  .zone-button .chevron { width: 13px; }
+  .zone-button .globe { display: none; }
+  #zone-list { right: -92px; width: min(322px,92vw); }
+  #ritual { padding: max(82px,calc(var(--pad-top) + 55px)) 0 max(var(--pad-bottom),5svh); }
+  .title-block { margin-bottom: clamp(10px,3svh,26px); }
+  #spanish { font-size: clamp(10px,2.65vw,13px); letter-spacing: .18em; gap: .7em; }
+  #spanish::before, #spanish::after { width: 2.6em; }
+  .actions { gap: 3.3vw; margin-top: clamp(16px,3svh,27px); }
+  .action { min-width: min(40.5vw,185px); height: 50px; font-size: 16px; padding-inline: .95em; }
+  .hint { max-width: 94vw; letter-spacing: .045em; font-size: clamp(12px,3.35vw,15px); }
+  #cue { font-size: max(3.36cqw,11px); letter-spacing: .025em; }
+  .countdown span { font-size: max(3cqw,10px); }
+  dialog.panel { padding: 46px 20px 22px; }
+  dialog h2 { font-size: clamp(18px,5.3vw,22px); }
+  .wish-list { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .wish-list input { padding: .5em .7em; }
+  #zone-options button { font-size: 13px; padding-inline: 8px; }
+}
+@media (max-width: 475px) {
+  .wordmark { font-size: clamp(15px, calc(16vw - 47px), 19px); }
+  .tools { gap: 5px; }
+  .top-control { height: 38px; }
+  .round { width: 38px; }
+  .zone-button { padding: 0 8px; gap: 5px; }
+  #zone-list { right: -86px; }
+}
+@media (max-width: 389px) {
+  .wordmark span { display: none; }
+  .wordmark img { width: 32px; }
+}
+@media (min-width: 365px) and (max-width: 389px) {
+  .zone-button .globe { display: inline; width: 16px; }
+}
+@media (max-width: 345px) {
+  .topbar { padding-inline: 3vw; }
+  .zone-button { font-size: 12px; padding-inline: 7px; }
+  #zone-options button { font-size: 13px; padding-inline: 7px; gap: .3rem; }
+  #zone-options time { font-size: 12px; }
+  .action { min-width: 42vw; padding-inline: .7em; font-size: 14px; }
+  .hint { letter-spacing: 0; }
+  #preview::before { margin-inline: .6em .25em; }
+}
+@media (max-height: 720px) and (min-width: 641px) {
+  :root { --pad-top: 14px; --pad-bottom: 16px; --title: 36px; --dial: min(56svh,62vw); }
+  #ritual { padding: 20px 0; }
+  .title-block { margin-bottom: 8px; }
+  .wordmark { font-size: 24px; }
+  .actions { margin-top: 10px; }
+  .hint { margin-top: 11px; }
+}
+@media (max-height: 720px) and (min-width: 641px) and (max-width: 1340px) {
+  #ritual { padding-top: 68px; }
+  :root { --dial: max(294px,53svh); }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  #ritual { padding-top: 74px; padding-bottom: var(--pad-bottom); }
+  .title-block { margin-bottom: 10px; }
+  .actions { margin-top: 16px; }
+  .hint { margin-top: 12px; }
+}
+@media (max-height: 595px) and (min-width: 540px) and (orientation: landscape) {
+  :root {
+    --pad-top: max(10px,env(safe-area-inset-top));
+    --dial: min(44vw,max(248px,calc(100svh - 70px)));
+    --title: clamp(22px,3.65vw,42px);
+  }
+  .wordmark { font-size: 22px; }
+  .tools { gap: 7px; }
+  .top-control { height: 36px; }
+  .round { width: 36px; }
+  .zone-button { padding-inline: 10px; font-size: 13px; }
+  #zone-list { right: -86px; max-height: calc(100dvh - 66px); }
+  .zone-button .globe { display: none; }
+  #ritual {
+    display: grid;
+    grid-template-columns: var(--dial) minmax(0,min(48vw,490px));
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: min(3vw,34px);
+    padding: 55px 0 12px;
+  }
+  .dial { grid-area: 1 / 1 / 4 / 2; }
+  .title-block { grid-area: 1 / 2; align-self: end; margin: 0; }
+  #spanish { font-size: clamp(9px,1.42vw,13px); letter-spacing: .15em; gap: .55em; }
+  #spanish::before, #spanish::after { width: 1.8em; }
+  .actions { grid-area: 2 / 2; gap: 1.6vw; margin-top: 5svh; }
+  .action { height: 44px; min-width: min(20.8vw,170px); font-size: clamp(12px,2.1vw,16px); padding-inline: .74em; }
+  .hint { grid-area: 3 / 2; font-size: clamp(12px,1.7vw,15px); letter-spacing: 0; margin: 3svh auto auto; }
+}

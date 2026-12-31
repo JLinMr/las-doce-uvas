@@ -1,0 +1,11 @@
+@import "tailwindcss" source("../");
+@import "./base.css";
+@import "./page.css";
+@import "../ritual/dial.css";
+@import "../ritual/grapes.css";
+@import "../ui/controls.css";
+@import "../wishes/wishes.css";
+@import "./responsive.css";
+@import "./motion.css";
+
+@source "../../index.html";

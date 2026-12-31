@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 146">
+  <defs>
+    <linearGradient id="base" x1=".05" y1=".12" x2=".79" y2=".94">
+      <stop stop-color="#cdd95c"/><stop offset=".24" stop-color="#7cab31"/>
+      <stop offset=".62" stop-color="#297333"/><stop offset="1" stop-color="#0d401f"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".95" y1=".09" x2=".22" y2=".83">
+      <stop stop-color="#faf688"/><stop offset=".7" stop-color="#adc85e" stop-opacity=".08"/><stop offset="1" stop-color="#042d1c" stop-opacity=".9"/>
+    </linearGradient>
+    <path id="blade" d="M74 118Q66 118 56 126L56 122Q38 130 25 121L30 119Q21 116 17 108L22 109Q13 96 7 94L14 92L7 85Q21 85 30 80L25 77L35 76Q37 74 27 74L30 72Q17 71 8 61L13 61Q6 51 4 44L9 46L5 31Q17 39 24 37L23 33L35 38L34 32Q44 38 50 50Q49 42 43 32L49 35Q47 27 54 16L57 21Q61 15 65 3Q72 10 76 18L78 14Q88 24 90 36L95 32L91 50Q102 37 111 36L110 41Q119 38 128 39L125 43L142 41Q135 49 135 55L130 55L131 59Q123 72 113 72L116 77Q106 77 102 80Q116 79 117 85L116 86Q129 90 139 88Q137 94 131 98L135 101Q128 104 121 112L126 113Q120 121 111 121L113 125Q96 129 84 122Q78 117 74 118Z"/>
+    <clipPath id="cut"><use href="#blade"/></clipPath>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".51" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <use href="#blade" fill="url(#base)" stroke="#b0c954" stroke-width="1"/>
+  <g clip-path="url(#cut)">
+    <path fill="#092e19" opacity=".32" d="M65 3Q63 74 75 119L93 54L120 24L102 4ZM73 117Q38 59 -4 27L34 77L20 79Q40 81 73 117M73 117Q80 88 149 33L111 78L132 83Q101 85 73 117M75 117L124 96L112 139L71 122L41 140L10 88Z"/>
+    <path fill="url(#fold)" d="M67 112Q73 76 66 5L25 4L53 53ZM74 116Q82 68 145 33L105 29L91 55ZM72 118Q50 83 10 82L35 119ZM74 117Q98 85 149 85L127 117Z"/>
+    <g fill="none" stroke="#ebef89" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="1.6" stroke-opacity=".78" d="M75 119Q66 73 65 7M7 35Q43 64 75 119Q97 71 140 43M9 91Q44 90 75 119Q100 95 136 92"/>
+      <path stroke-opacity=".44" d="M68 82L48 42M68 68L50 37M67 51L53 24M66 39L57 15M67 48L78 21M67 59L87 28M69 77L92 40M35 62L30 36M46 75L40 42M54 87L47 54M36 62L9 50M45 72L12 62M55 87L27 80M53 104L23 105M40 97L16 96M53 103L37 88M64 112L33 120M102 79L135 54M111 68L134 49M96 84L121 72M86 95L107 82M104 76L110 44M94 87L96 58M88 107L108 85M103 101L121 92M100 104L126 110M88 110L113 121M86 113L105 124"/>
+    </g>
+    <path filter="url(#grain)" d="M0 0H146V146H0Z" opacity=".18" style="mix-blend-mode:soft-light"/>
+  </g>
+  <path d="M75 113Q76 133 90 143" fill="none" stroke="#577425" stroke-width="3"/>
+</svg>
