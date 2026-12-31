@@ -46,7 +46,8 @@ export function createSky(sky, sparks) {
     const pick = colors => colors[Math.floor(rand() * colors.length)]
     width = sky.clientWidth
     height = sky.clientHeight
-    const ratio = Math.min(2, window.devicePixelRatio || 1)
+    // 移动端高 DPR 画布每帧重绘成本很高，适当降低内部像素密度仍保持清晰度。
+    const ratio = Math.min(width < 700 ? 1.25 : 2, window.devicePixelRatio || 1)
     for (const ctx of [back, front]) {
       ctx.canvas.width = Math.round(width * ratio)
       ctx.canvas.height = Math.round(height * ratio)
@@ -158,7 +159,7 @@ export function createSky(sky, sparks) {
       const side = Math.random() > .5 ? .18 : .82
       const x = side + (Math.random() - .5) * .25
       burst(width * x, height * (.15 + .48 * Math.random()),
-        Math.min(width * .22, height * .32), Math.random() > .5 ? warm : blush, 110)
+        Math.min(width * .22, height * .32), Math.random() > .5 ? warm : blush, width < 700 ? 72 : 110)
       nextLaunch = time + 365 + Math.random() * 300
     }
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -192,9 +193,14 @@ export function createSky(sky, sparks) {
     front.clearRect(0, 0, width, height)
     if (!still.matches && !document.hidden) frame = requestAnimationFrame(animate)
   }
-  const observer = new ResizeObserver(paint)
-  observer.observe(sky)
-  still.addEventListener("change", refreshMotion)
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(paint) : null
+  if (observer) observer.observe(sky)
+  else {
+    paint()
+    window.addEventListener("resize", paint)
+  }
+  if (still.addEventListener) still.addEventListener("change", refreshMotion)
+  else still.addListener(refreshMotion)
   document.addEventListener("visibilitychange", refreshMotion)
   refreshMotion()
 
@@ -209,8 +215,10 @@ export function createSky(sky, sparks) {
     },
     destroy() {
       cancelAnimationFrame(frame)
-      observer.disconnect()
-      still.removeEventListener("change", refreshMotion)
+      if (observer) observer.disconnect()
+      else window.removeEventListener("resize", paint)
+      if (still.removeEventListener) still.removeEventListener("change", refreshMotion)
+      else still.removeListener(refreshMotion)
       document.removeEventListener("visibilitychange", refreshMotion)
     },
   }
