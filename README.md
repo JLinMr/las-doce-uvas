@@ -2,7 +2,7 @@
 
 一个跟随城市跨年的单页体验。每颗葡萄代表新年的一个月，用户可以点开葡萄阅读祝福，也可以写下自己的愿望，在零点跟着十二声钟响一起迎接新年。
 
-项目地址见 [github.com/JLinmr/las-doce-uvas](https://github.com/JLinmr/las-doce-uvas)。
+在线演示：[2027.bsgun.cn](http://2027.bsgun.cn/) 
 
 ## 体验内容
 
