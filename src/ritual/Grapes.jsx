@@ -4,6 +4,7 @@ import { OpenGrape } from "../wishes/Wish.jsx"
 import { months, wishFor } from "../wishes/wishes.js"
 
 const rotations = [-11, 14, -7, 8, -16, 6, -5, 18, 11, -12, -19, 10]
+const eatDuration = 880
 const grapes = [1, 5, 4, 3, 1, 2, 6, 4, 5, 3, 2, 6].map((fruit, i) => {
   // 位置与向内弹起的位移共用径向向量，不依赖 CSS 三角函数。
   const x = Math.sin(i * Math.PI / 6)
@@ -28,7 +29,7 @@ function release(grip) {
   delete button.dataset.hold
   button.style.removeProperty("--pull")
   button.style.removeProperty("--tilt")
-  if (button.hasPointerCapture(id)) button.releasePointerCapture(id)
+  if (button.hasPointerCapture?.(id)) button.releasePointerCapture?.(id)
 }
 
 // 只有当前这一颗会挂载。果肉的亮边与裁切共用同一段弧线，照片的透明通道限定果实外轮廓。
@@ -65,10 +66,14 @@ export default function Grapes({ phase, count, beginning, wishes }) {
     setOpened(current => current && !current.closing ? { ...current, closing: true } : current)
   }, [])
 
-  // 中途进入时跳到这一响的实际进度，避免补播上一口。
+  // 中途进入时按这一响的实际进度设置动画延迟。
   useLayoutEffect(() => {
     if (beginning === null) return
-    ref.current.style.setProperty("--beat-delay", Math.min(0, beginning - Date.now()) + "ms")
+    const elapsed = Math.max(0, Date.now() - beginning)
+    // 移动端页面恢复或定时器晚到时，超出动画时长的负延迟会直接落到末帧。
+    // 这时重播一遍短动画，让实际吃葡萄的动作仍然可见。
+    const delay = elapsed >= eatDuration ? "0ms" : `${-elapsed}ms`
+    ref.current.style.setProperty("--beat-delay", delay)
   }, [beginning])
 
   useEffect(() => {
@@ -111,7 +116,7 @@ export default function Grapes({ phase, count, beginning, wishes }) {
     if (!idle || opened || grip.current || !event.isPrimary || event.button !== 0) return
     const button = event.currentTarget
     dragged.current = false
-    button.setPointerCapture(event.pointerId)
+    button.setPointerCapture?.(event.pointerId)
     button.dataset.hold = "press"
     grip.current = { button, id: event.pointerId, x: event.clientX, y: event.clientY, size: button.offsetWidth }
   }
@@ -123,7 +128,8 @@ export default function Grapes({ phase, count, beginning, wishes }) {
     const dx = event.clientX - held.x
     const dy = event.clientY - held.y
     const distance = Math.hypot(dx, dy)
-    if (distance < 4 && held.button.dataset.hold === "press") return
+    const slop = Math.max(8, held.size * .1)
+    if (distance < slop && held.button.dataset.hold === "press") return
     dragged.current = true
     const factor = 1 / Math.hypot(1, distance / held.size)
     held.button.dataset.hold = "drag"
@@ -163,6 +169,9 @@ export default function Grapes({ phase, count, beginning, wishes }) {
         aria-label={idle ? `第 ${i + 1} 声，${months[i]}月，${opened?.index === i ? wishFor(wishes, i) + "，收起" : "打开愿望"}` : undefined}
         onPointerDown={press} onPointerMove={pull}
         onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
+        onPointerLeave={event => {
+          if (!event.currentTarget.hasPointerCapture?.(event.pointerId)) finish(event)
+        }}
         onKeyDown={e => keyDown(e, i)}
         onClick={e => open(e, i)}>
         <Icon name="check" />

@@ -72,3 +72,52 @@
   /* 三行文字的顶端也要留在星标下方。 */
   transform: translateY(max(1.6 * var(--dial-unit), 50% - 5.5 * var(--dial-unit)));
 }
+/* 旧版移动浏览器没有 Web Animations API 时仍保留开果动画。 */
+@media (prefers-reduced-motion: no-preference) {
+  .open-grape[data-fallback] .wish-fruit {
+    animation: open-fallback-flight .92s both;
+  }
+  .open-grape[data-fallback] .peel-photo {
+    animation: open-fallback-peel .92s both;
+  }
+  .open-grape[data-fallback] .peel-edge {
+    animation: open-fallback-curl .92s both;
+  }
+  .open-grape[data-fallback] .flesh {
+    animation: open-fallback-flesh .92s both;
+  }
+  .open-grape[data-fallback] .wish-copy {
+    animation: open-fallback-copy .92s both;
+  }
+  /* 播放完的 CSS 动画只改 direction 不会重新触发 animationend。 */
+  .open-grape[data-fallback][data-closing] {
+    animation: close-fallback .24s ease-out both;
+  }
+  @keyframes close-fallback {
+    to { opacity: 0; transform: scale(.86); }
+  }
+  @keyframes open-fallback-flight {
+    from { transform: var(--flight-origin); }
+    45%, to { transform: none; }
+  }
+  @keyframes open-fallback-peel {
+    from { clip-path: ellipse(96% 100% at 86% 80%); }
+    38% { clip-path: ellipse(96% 100% at 86% 80%); }
+    to { clip-path: ellipse(96% 100% at 86% 173%); }
+  }
+  @keyframes open-fallback-curl {
+    from { transform: translateY(-46.5%); }
+    38% { transform: translateY(-46.5%); }
+    to { transform: none; }
+  }
+  @keyframes open-fallback-flesh {
+    from { opacity: 0; transform: scale(.78); }
+    32% { opacity: 0; transform: scale(.78); }
+    42% { opacity: 1; transform: scale(.88); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes open-fallback-copy {
+    from, 56% { opacity: 0; transform: translateY(3.57%) scale(.88); }
+    to { opacity: 1; transform: none; }
+  }
+}
